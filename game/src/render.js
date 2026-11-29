@@ -38,7 +38,7 @@ export class Fx {
     }
     for (let i = this.rings.length - 1; i >= 0; i--) {
       const r = this.rings[i];
-      r.life += dt; r.r += (r.maxR - r.r) * dt * 9;
+      r.life += dt; r.r += (r.maxR - r.r) * Math.min(0.5, dt * 9);
       if (r.life >= r.max) this.rings.splice(i, 1);
     }
   }
@@ -47,7 +47,7 @@ export class Fx {
       const t = r.life / r.max;
       ctx.strokeStyle = `rgba(255,190,80,${0.75 * (1 - t)})`;
       ctx.lineWidth = 5 * (1 - t) + 1;
-      ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(r.x, r.y, Math.max(0.1, r.r), 0, Math.PI * 2); ctx.stroke();
     }
     for (const p of this.items) {
       const t = 1 - p.life / p.max;

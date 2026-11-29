@@ -124,7 +124,7 @@ export class SandboxTools {
     const ui = { drag: null, ghost: null };
     if (this.dragStart && (this.tool === 'beam' || this.tool === 'rope')) {
       ui.drag = { x1: this.dragStart.x, y1: this.dragStart.y, x2: this.mouse.x, y2: this.mouse.y,
-        color: this.tool === 'beam' ? '#ffb02e' : '#7a5c38' };
+        color: this.tool === 'beam' ? '#57b7a3' : '#7a5c38' };
     }
     if (this.tool === 'place' && !this.mouse.down) {
       const def = partById(this.partId);
