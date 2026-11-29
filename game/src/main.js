@@ -436,7 +436,7 @@ function drawGhost(g) {
   ctx.save();
   ctx.globalAlpha = 0.45;
   ctx.fillStyle = '#ffffff';
-  ctx.strokeStyle = '#57b7a3'; ctx.lineWidth = 2;
+  ctx.strokeStyle = '#3d6ea5'; ctx.lineWidth = 2;
   ctx.translate(g.x, g.y); ctx.rotate(g.angle);
   if (def.shape === 'circle') {
     ctx.beginPath(); ctx.arc(0, 0, def.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
